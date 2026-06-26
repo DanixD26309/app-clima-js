@@ -1,0 +1,799 @@
+/* =========================
+   RESET GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --texto:#2d3436;
+    --texto-secundario:#636e72;
+
+    --blanco:rgba(255,255,255,.85);
+
+    --sombra:
+    0 15px 35px rgba(0,0,0,.12);
+
+    --radio:25px;
+
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:25px;
+
+    overflow-x:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    transition:all 1s ease;
+
+    background:linear-gradient(
+        135deg,
+        #dfe9f3,
+        #ffffff
+    );
+
+}
+
+/* =========================
+   FONDOS DINÁMICOS
+========================= */
+
+.normal{
+
+    background:
+    linear-gradient(
+        135deg,
+        #dfe9f3,
+        #ffffff
+    );
+}
+
+.soleado{
+
+    background:
+    linear-gradient(
+        135deg,
+        #f6d365,
+        #fda085
+    );
+}
+
+.nublado{
+
+    background:
+    linear-gradient(
+        135deg,
+        #d7d2cc,
+        #304352
+    );
+}
+
+.lluvioso{
+
+    background:
+    linear-gradient(
+        135deg,
+        #4facfe,
+        #00f2fe
+    );
+}
+
+.tormenta{
+
+    background:
+    linear-gradient(
+        135deg,
+        #232526,
+        #414345
+    );
+}
+
+.nieve{
+
+    background:
+    linear-gradient(
+        135deg,
+        #e6dada,
+        #274046
+    );
+}
+
+/* =========================
+   FONDO DECORATIVO
+========================= */
+
+.background{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    overflow:hidden;
+
+    z-index:-1;
+}
+
+.blob{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(80px);
+
+    opacity:.45;
+
+    animation:flotar 15s infinite alternate ease-in-out;
+}
+
+.blob1{
+
+    width:300px;
+    height:300px;
+
+    background:#ffffff;
+
+    top:5%;
+    left:10%;
+}
+
+.blob2{
+
+    width:400px;
+    height:400px;
+
+    background:#dfe6e9;
+
+    bottom:0;
+    right:5%;
+}
+
+.blob3{
+
+    width:250px;
+    height:250px;
+
+    background:#b2bec3;
+
+    top:50%;
+    left:60%;
+}
+
+@keyframes flotar{
+
+    from{
+
+        transform:
+        translateY(0px)
+        translateX(0px);
+    }
+
+    to{
+
+        transform:
+        translateY(-60px)
+        translateX(40px);
+    }
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.contenedor{
+
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.18);
+
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+
+    overflow: hidden;
+
+    transition: .5s;
+}
+
+/* El brillo NO debe bloquear clics */
+
+.contenedor::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-100%;
+    left:-100%;
+
+    width:200%;
+    height:200%;
+
+    background:
+    linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    animation: brillo 8s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes brillo{
+
+    from{
+
+        transform:
+        rotate(0deg);
+    }
+
+    to{
+
+        transform:
+        rotate(360deg);
+    }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.header h1{
+
+    color:var(--texto);
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    color:var(--texto-secundario);
+
+    font-size:.95rem;
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.busqueda{
+
+    margin-bottom:25px;
+}
+
+.input-group{
+
+    position: relative;
+
+    display:flex;
+    align-items:center;
+
+    background: rgba(255,255,255,.95);
+
+    border-radius:18px;
+
+    padding:12px 15px;
+
+    margin-bottom:15px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+
+    z-index:100;
+}
+
+.icono-busqueda{
+
+    font-size:20px;
+
+    margin-right:10px;
+
+    flex-shrink:0;
+}
+
+input{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    font-size:16px;
+
+    color:#2d3436;
+
+    font-family:'Poppins',sans-serif;
+
+    position:relative;
+
+    z-index:101;
+
+    pointer-events:auto;
+}
+
+input::placeholder{
+
+    color:#8a8a8a;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px;
+
+    border-radius:18px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    transition:.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+button:hover{
+
+    transform:
+    translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+button::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.4),
+        transparent
+    );
+
+    transition:.8s;
+}
+
+button:hover::after{
+
+    left:100%;
+}
+
+/* =========================
+   MENSAJE INICIAL
+========================= */
+
+.mensaje-inicial{
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.mensaje-inicial .emoji{
+
+    font-size:70px;
+
+    animation:flotarEmoji 3s infinite;
+}
+
+@keyframes flotarEmoji{
+
+    0%,100%{
+
+        transform:translateY(0);
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+    }
+}
+
+.mensaje-inicial h2{
+
+    margin-top:10px;
+
+    color:var(--texto);
+}
+
+.mensaje-inicial p{
+
+    margin-top:10px;
+
+    color:var(--texto-secundario);
+}
+
+/* =========================
+   TARJETA CLIMA
+========================= */
+
+.clima-card{
+
+    animation:entrada .8s ease;
+}
+
+@keyframes entrada{
+
+    from{
+
+        opacity:0;
+        transform:
+        translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+        transform:
+        translateY(0);
+    }
+}
+
+.clima-card h2{
+
+    text-align:center;
+
+    color:var(--texto);
+
+    margin-bottom:10px;
+}
+
+/* =========================
+   ICONO
+========================= */
+
+.icono-clima{
+
+    text-align:center;
+
+    font-size:90px;
+
+    animation:
+    rebote 3s infinite,
+    brilloIcono 4s infinite;
+}
+
+@keyframes rebote{
+
+    0%,100%{
+
+        transform:
+        translateY(0);
+    }
+
+    50%{
+
+        transform:
+        translateY(-12px);
+    }
+}
+
+@keyframes brilloIcono{
+
+    0%{
+
+        filter:drop-shadow(0 0 0px white);
+    }
+
+    50%{
+
+        filter:drop-shadow(0 0 20px rgba(255,255,255,.8));
+    }
+
+    100%{
+
+        filter:drop-shadow(0 0 0px white);
+    }
+}
+
+/* =========================
+   TEMPERATURA
+========================= */
+
+.temperatura{
+
+    text-align:center;
+
+    font-size:65px;
+
+    font-weight:700;
+
+    color:#ff7675;
+
+    animation:zoom 1s ease;
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(.5);
+        opacity:0;
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.descripcion{
+
+    text-align:center;
+
+    color:var(--texto-secundario);
+
+    font-size:20px;
+
+    margin-top:10px;
+}
+
+.mensaje{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.5);
+
+    text-align:center;
+
+    color:var(--texto);
+}
+
+/* =========================
+   DETALLES
+========================= */
+
+.detalles{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    margin-top:20px;
+}
+
+.detalle{
+
+    background:rgba(255,255,255,.7);
+
+    padding:15px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    transition:.4s;
+}
+
+.detalle:hover{
+
+    transform:
+    translateY(-6px)
+    scale(1.03);
+}
+
+.etiqueta{
+
+    display:block;
+
+    font-size:13px;
+
+    color:var(--texto-secundario);
+
+    margin-bottom:5px;
+}
+
+.valor{
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#0984e3;
+}
+
+/* =========================
+   PRONÓSTICO
+========================= */
+
+.pronostico{
+
+    margin-top:25px;
+}
+
+.pronostico h3{
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+    color:var(--texto);
+}
+
+.dia{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px;
+
+    margin-bottom:10px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.65);
+
+    transition:.4s;
+
+    cursor:pointer;
+}
+
+.dia:hover{
+
+    transform:
+    translateX(8px)
+    scale(1.02);
+}
+
+/* =========================
+   ERROR Y CARGA
+========================= */
+
+.error{
+
+    background:#ff7675;
+
+    color:white;
+
+    text-align:center;
+
+    padding:15px;
+
+    border-radius:15px;
+}
+
+.cargando{
+
+    text-align:center;
+
+    padding:25px;
+
+    font-size:18px;
+
+    color:#0984e3;
+
+    animation:pulsar 1.5s infinite;
+}
+
+@keyframes pulsar{
+
+    0%{
+
+        opacity:.4;
+    }
+
+    50%{
+
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:.4;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .contenedor{
+
+        padding:25px;
+    }
+
+    .temperatura{
+
+        font-size:50px;
+    }
+
+    .icono-clima{
+
+        font-size:70px;
+    }
+
+    .detalles{
+
+        grid-template-columns:1fr;
+    }
+}

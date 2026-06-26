@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clima Inteligente Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="normal">
+
+    <!-- Fondo decorativo -->
+    <div class="background">
+
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+
+    </div>
+
+    <!-- Contenedor principal -->
+    <main class="contenedor">
+
+        <!-- Encabezado -->
+        <header class="header">
+
+            <h1>
+                🌤️ Clima Inteligente
+            </h1>
+
+            <p>
+                Consulta el clima en cualquier ciudad del mundo
+            </p>
+
+        </header>
+
+        <!-- Buscador -->
+        <section class="busqueda">
+
+            <div class="input-group">
+
+                <span class="icono-busqueda">
+                    🔎
+                </span>
+
+                <input
+                    type="text"
+                    id="ciudad"
+                    placeholder="Escribe una ciudad..."
+                    autocomplete="off">
+
+            </div>
+
+            <button id="btnBuscar" onclick="buscarClima()">
+                Buscar Clima
+            </button>
+
+            <button id="btnUnidad" onclick="cambiarUnidad()">
+                🌡️ Cambiar a °F
+            </button>
+
+        </section>
+
+        <!-- Resultado -->
+        <section id="resultado">
+
+            <div class="mensaje-inicial">
+
+                <div class="emoji">
+                    ☁️
+                </div>
+
+                <h2>
+                    Bienvenido
+                </h2>
+
+                <p>
+                    Busca una ciudad para ver el clima actual y el pronóstico extendido.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
